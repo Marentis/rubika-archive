@@ -10,6 +10,8 @@ const search = document.querySelector("#archive-search");
 const emptyState = document.querySelector("#empty-state");
 const tabs = [...document.querySelectorAll(".category-tab")];
 let records = [];
+let sources = [];
+let sourcesById = new Map();
 let selectedCategory = "all";
 
 function renderRecord(record, index) {
@@ -32,12 +34,27 @@ function renderRecord(record, index) {
   summary.textContent = record.summary;
   const footer = document.createElement("div");
   footer.className = "card-footer";
-  const sourceCount = document.createElement("span");
-  sourceCount.textContent = `${record.sourceIds.length} ${record.sourceIds.length === 1 ? "SOURCE" : "SOURCES"}`;
+  const citations = document.createElement("div");
+  citations.className = "card-citations";
+  citations.setAttribute("aria-label", `Sources for ${record.name}`);
+  const citationLabel = document.createElement("span");
+  citationLabel.textContent = "REF";
+  citations.append(citationLabel);
+  record.sourceIds.forEach((sourceId) => {
+    const source = sourcesById.get(sourceId);
+    if (!source) throw new Error(`Unknown source ID "${sourceId}" on record "${record.id}"`);
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = `${source.publisher} · ${source.kind.replaceAll("-", " ")}`;
+    link.textContent = source.shortTitle ?? source.title;
+    citations.append(link);
+  });
   const tags = document.createElement("span");
   tags.className = "card-tags";
   tags.textContent = record.tags.slice(0, 2).join(" · ").toUpperCase();
-  footer.append(sourceCount, tags);
+  footer.append(citations, tags);
 
   article.append(meta, title, summary, footer);
   return article;
@@ -71,13 +88,17 @@ function renderSources(sources) {
     kind.className = "source-kind";
     kind.textContent = source.kind.replaceAll("-", " ");
     const title = document.createElement("h3");
-    title.textContent = source.title;
-    const link = document.createElement("a");
-    link.href = source.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = source.publisher;
-    article.append(kind, title, link);
+    const titleLink = document.createElement("a");
+    titleLink.className = "source-title";
+    titleLink.href = source.url;
+    titleLink.target = "_blank";
+    titleLink.rel = "noopener noreferrer";
+    titleLink.textContent = source.title;
+    title.append(titleLink);
+    const details = document.createElement("p");
+    details.className = "source-meta";
+    details.textContent = `${source.publisher}${source.accessedOn ? ` · checked ${source.accessedOn}` : ""}`;
+    article.append(kind, title, details);
     return article;
   }));
 }
@@ -90,10 +111,15 @@ async function loadArchive() {
     if (archive.schemaVersion !== "1.0.0" || !Array.isArray(archive.records) || !Array.isArray(archive.sources)) {
       throw new Error("Archive data does not match the supported schema.");
     }
+    const sourceIds = new Set(archive.sources.map((source) => source.id));
+    const unresolvedReferences = archive.records.flatMap((record) => record.sourceIds.filter((sourceId) => !sourceIds.has(sourceId)));
+    if (unresolvedReferences.length > 0) throw new Error(`Unknown source IDs: ${unresolvedReferences.join(", ")}`);
     records = archive.records;
+    sources = archive.sources;
+    sourcesById = new Map(sources.map((source) => [source.id, source]));
     updateCounts();
     renderRecords();
-    renderSources(archive.sources);
+    renderSources(sources);
   } catch (error) {
     grid.textContent = "The archive could not be loaded. Open this site through a local web server and check data/archive.json.";
     console.error(error);

@@ -96,6 +96,10 @@ h1 span, h2 span { color: var(--lime); }
 .record-card p { margin-bottom: 13px; color: #9da69e; font-size: 10px; line-height: 1.65; }
 .card-footer { display: flex; align-items: center; justify-content: space-between; color: #768178; font: 8px var(--mono); }
 .card-tags { color: var(--lime); opacity: .8; }
+.card-citations { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.card-citations > span { color: #768178; }
+.card-citations a { color: #9faa9e; text-decoration: underline; text-decoration-color: #4a594c; text-underline-offset: 3px; }
+.card-citations a:hover { color: var(--lime); }
 .empty-state { padding: 28px 0; color: var(--muted); font-size: 13px; }
 
 .systems-section { padding: 23px 7.3% 74px; background: #1a2220; border-top: 1px solid rgba(151,168,155,.12); border-bottom: 1px solid rgba(151,168,155,.12); }
@@ -130,8 +134,9 @@ h1 span, h2 span { color: var(--lime); }
 .source-item:nth-child(3n + 1) { padding-right: 20px; }
 .source-kind { color: var(--lime); font: 8px var(--mono); letter-spacing: 1px; text-transform: uppercase; }
 .source-item h3 { margin: 9px 0 5px; font: 500 12px var(--display); }
-.source-item a { color: #8f9b91; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
-.source-item a:hover { color: var(--lime); }
+.source-title { color: var(--text); text-decoration: underline; text-decoration-color: #4a594c; text-underline-offset: 3px; }
+.source-title:hover { color: var(--lime); }
+.source-meta { margin: 0; color: #8f9b91; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
 .contribute-panel { display: flex; align-items: center; gap: 17px; margin-top: 37px; padding: 21px; background: #17201d; border: 1px solid #303a33; }
 .contribute-symbol { color: var(--lime); font-size: 22px; }
 .contribute-panel > div { flex: 1; }
