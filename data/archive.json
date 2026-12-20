@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "1.0.0",
+  "archive": {
+    "title": "Rubika Archive",
+    "game": "Anarchy Online",
+    "gameVersion": "Not yet versioned; verify mechanics against current live servers before use in a planner.",
+    "description": "A source-linked, community-maintained reference for Anarchy Online."
+  },
+  "sources": [
+    {
+      "id": "funcom-game",
+      "title": "Anarchy Online — official game overview",
+      "publisher": "Funcom",
+      "url": "https://www.anarchy-online.com/",
+      "kind": "official",
+      "supports": ["game-overview", "factions", "build-system"],
+      "notes": "Official overview describes Rubi-Ka, Omni-Tek, the Clans, Neutral characters, Shadowlands, Alien Invasion, implants, nanotechnology, and equipment progression."
+    },
+    {
+      "id": "funcom-retrospective",
+      "title": "20 years of Anarchy Online: a brief retrospective",
+      "publisher": "Funcom",
+      "url": "https://anarchy-online.com/news/20-years-of-anarchy-online-a-brief-retrospective",
+      "kind": "official",
+      "supports": ["game-history", "community-resources"],
+      "notes": "Official anniversary retrospective and links to community resources."
+    },
+    {
+      "id": "ao-wiki-professions",
+      "title": "Profession",
+      "publisher": "Anarchy Online Wiki",
+      "url": "https://wiki.aodb.us/index.php?title=Professions",
+      "kind": "community-reference",
+      "supports": ["professions", "breeds"],
+      "notes": "Community-maintained reference. Check current availability and mechanics against the live game."
+    },
+    {
+      "id": "ao-wiki-breeds",
+      "title": "Breeds",
+      "publisher": "Anarchy Online Wiki",
+      "url": "https://wiki.aodb.us/index.php?title=Breeds",
+      "kind": "community-reference",
+      "supports": ["breeds"],
+      "notes": "Reference for playable breeds. Numeric ability caps should be independently checked before use in a calculator."
+    },
+    {
+      "id": "ao-wiki-expansions",
+      "title": "Anarchy Online — expansions",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anarchy_Online#Expansions",
+      "kind": "secondary-reference",
+      "supports": ["expansions"],
+      "notes": "Used only for a high-level release timeline; confirm entitlement and detailed mechanics against current official information."
+    },
+    {
+      "id": "ao-universe-implants",
+      "title": "Implant Creation",
+      "publisher": "AO-Universe",
+      "url": "https://www.ao-universe.com/guides/classic-ao/tradeskill-guides-6/general-crafting-5/implant-creation",
+      "kind": "community-guide",
+      "supports": ["implants", "clusters"],
+      "notes": "Community guide to implant slots, cluster grades, construction and requirements. Values may be version-sensitive."
+    },
+    {
+      "id": "ao-wiki-implants",
+      "title": "Implant",
+      "publisher": "Anarchy Online Wiki",
+      "url": "https://wiki.aodb.us/index.php?title=Implants",
+      "kind": "community-reference",
+      "supports": ["implants", "clusters"],
+      "notes": "Secondary cross-check for implant anatomy, cluster grades and construction rules."
+    },
+    {
+      "id": "ao-universe-symbiants",
+      "title": "Symbiants",
+      "publisher": "AO-Universe",
+      "url": "https://www.ao-universe.com/guides/shadowlands/gameplay-guides-5/symbiants",
+      "kind": "community-guide",
+      "supports": ["symbiants"],
+      "notes": "Community guide to Shadowlands symbiants and their restrictions; verify current details before modeling."
+    },
+    {
+      "id": "ao-universe-breeds",
+      "title": "Breed statistics",
+      "publisher": "AO-Universe",
+      "url": "https://www.ao-universe.com/guides/classic-ao/gameplay-guides-6/breed-statistics",
+      "kind": "community-guide",
+      "supports": ["breeds", "skills"],
+      "notes": "Community guide. Values can differ between references; numerical tables are intentionally not copied into this initial dataset."
+    },
+    {
+      "id": "ao-wiki-skills",
+      "title": "Skilltree",
+      "publisher": "Anarchy Online Wiki",
+      "url": "https://wiki.aodb.us/index.php?title=Skilltree",
+      "kind": "community-reference",
+      "supports": ["skills"],
+      "notes": "Community-maintained skill reference; exact formulas and caps must be verified before powering a planner."
+    },
+    {
+      "id": "ao-universe-ncu",
+      "title": "Classic AO NCU guide",
+      "publisher": "AO-Universe",
+      "url": "https://www.ao-universe.com/guides/classic-ao/gameplay-guides-6/classic-ao-ncu-guide",
+      "kind": "community-guide",
+      "supports": ["ncu"],
+      "notes": "Community guide to nano-program capacity and NCU equipment."
+    },
+    {
+      "id": "tinkerplants",
+      "title": "Tinkerplants — player tools and data pipeline",
+      "publisher": "TheTinkeringIdiot (GitHub)",
+      "url": "https://github.com/TheTinkeringIdiot/Tinkerplants",
+      "kind": "community-tool",
+      "supports": ["future-planners", "structured-game-data"],
+      "notes": "Demonstrates a player-tool workflow using game database exports and structured item, nano, symbiant and pocket-boss data. Data provenance and game version should be retained when adopting similar data."
+    }
+  ],
+  "records": [
+    {
+      "id": "world-rubi-ka",
+      "type": "world",
+      "subtype": "location",
+      "name": "Rubi-Ka",
+      "summary": "The desert planet at the center of Anarchy Online's story, where control of notum drives conflict and opportunity.",
+      "tags": ["planet", "setting", "notum"],
+      "sourceIds": ["funcom-game"]
+    },
+    {
+      "id": "faction-omni-tek",
+      "type": "world",
+      "subtype": "faction",
+      "name": "Omni-Tek",
+      "summary": "The corporation with a powerful presence on Rubi-Ka; one of the central player alignments.",
+      "tags": ["faction", "corporation"],
+      "sourceIds": ["funcom-game"]
+    },
+    {
+      "id": "faction-clans",
+      "type": "world",
+      "subtype": "faction",
+      "name": "The Clans",
+      "summary": "Rebels seeking liberation from Omni-Tek, forming one of the central player alignments.",
+      "tags": ["faction", "rebellion"],
+      "sourceIds": ["funcom-game"]
+    },
+    {
+      "id": "faction-neutral",
+      "type": "world",
+      "subtype": "faction",
+      "name": "Neutral",
+      "summary": "A player alignment outside the direct Omni-Tek–Clan conflict.",
+      "tags": ["faction", "alignment"],
+      "sourceIds": ["funcom-game"]
+    },
+    {
+      "id": "breed-solitus",
+      "type": "world",
+      "subtype": "breed",
+      "name": "Solitus",
+      "summary": "One of the playable character breeds. Breed choice influences a character's attributes and development.",
+      "tags": ["breed", "character"],
+      "sourceIds": ["ao-wiki-breeds"]
+    },
+    {
+      "id": "breed-opifex",
+      "type": "world",
+      "subtype": "breed",
+      "name": "Opifex",
+      "summary": "One of the playable character breeds. Breed choice influences a character's attributes and development.",
+      "tags": ["breed", "character"],
+      "sourceIds": ["ao-wiki-breeds"]
+    },
+    {
+      "id": "breed-nanomage",
+      "type": "world",
+      "subtype": "breed",
+      "name": "Nanomage",
+      "summary": "One of the playable character breeds. Breed choice influences a character's attributes and development.",
+      "tags": ["breed", "character"],
+      "sourceIds": ["ao-wiki-breeds"]
+    },
+    {
+      "id": "breed-atrox",
+      "type": "world",
+      "subtype": "breed",
+      "name": "Atrox",
+      "summary": "One of the playable character breeds. Breed choice influences a character's attributes and development.",
+      "tags": ["breed", "character"],
+      "sourceIds": ["ao-wiki-breeds"]
+    },
+    {
+      "id": "history-launch",
+      "type": "world",
+      "subtype": "history",
+      "name": "The Rubi-Ka story begins",
+      "summary": "Anarchy Online launched in 2001, beginning a science-fiction MMO world that has continued to evolve through expansions and updates.",
+      "releaseDate": "2001-06-27",
+      "tags": ["history", "launch"],
+      "sourceIds": ["funcom-retrospective"]
+    },
+    {
+      "id": "expansion-notum-wars",
+      "type": "world",
+      "subtype": "expansion",
+      "name": "Notum Wars",
+      "summary": "The 2002 booster added player organization land-control gameplay to the Rubi-Ka conflict.",
+      "releaseYear": 2002,
+      "contentType": "booster",
+      "tags": ["expansion", "land-control", "organization"],
+      "sourceIds": ["ao-wiki-expansions"]
+    },
+    {
+      "id": "expansion-shadowlands",
+      "type": "world",
+      "subtype": "expansion",
+      "name": "Shadowlands",
+      "summary": "The 2003 expansion opened a new world and introduced the Keeper and Shade professions.",
+      "releaseYear": 2003,
+      "contentType": "expansion",
+      "tags": ["expansion", "world", "professions"],
+      "sourceIds": ["ao-wiki-expansions", "ao-wiki-professions"]
+    },
+    {
+      "id": "expansion-alien-invasion",
+      "type": "world",
+      "subtype": "expansion",
+      "name": "Alien Invasion",
+      "summary": "The 2004 expansion added alien threats and organization-focused city content.",
+      "releaseYear": 2004,
+      "contentType": "expansion",
+      "tags": ["expansion", "aliens", "organization"],
+      "sourceIds": ["ao-wiki-expansions"]
+    },
+    {
+      "id": "expansion-lost-eden",
+      "type": "world",
+      "subtype": "expansion",
+      "name": "Lost Eden",
+      "summary": "The 2006 expansion added research progression and battlestation conflict.",
+      "releaseYear": 2006,
+      "contentType": "expansion",
+      "tags": ["expansion", "research", "battlestation"],
+      "sourceIds": ["ao-wiki-expansions"]
+    },
+    {
+      "id": "expansion-legacy-of-the-xan",
+      "type": "world",
+      "subtype": "expansion",
+      "name": "Legacy of the Xan",
+      "summary": "The 2009 booster added high-level content and equipment.",
+      "releaseYear": 2009,
+      "contentType": "booster",
+      "tags": ["expansion", "high-level"],
+      "sourceIds": ["ao-wiki-expansions"]
+    },
+    {
+      "id": "profession-adventurer",
+      "type": "profession",
+      "name": "Adventurer",
+      "summary": "A versatile profession with access to a broad mix of combat and support abilities.",
+      "tags": ["profession", "versatile"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-agent",
+      "type": "profession",
+      "name": "Agent",
+      "summary": "A specialist in precision attacks, concealment and adopting other professions' abilities.",
+      "tags": ["profession", "ranged", "concealment"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-bureaucrat",
+      "type": "profession",
+      "name": "Bureaucrat",
+      "summary": "A control-focused profession known for crowd control, support and robotic assistants.",
+      "tags": ["profession", "support", "crowd-control"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-doctor",
+      "type": "profession",
+      "name": "Doctor",
+      "summary": "A specialist in healing and keeping allies alive.",
+      "tags": ["profession", "healing", "support"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-enforcer",
+      "type": "profession",
+      "name": "Enforcer",
+      "summary": "A durable close-combat profession built to take damage and hold opponents' attention.",
+      "tags": ["profession", "melee", "tank"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-engineer",
+      "type": "profession",
+      "name": "Engineer",
+      "summary": "A tradeskill-oriented profession with powerful robotic combat pets.",
+      "tags": ["profession", "pet", "tradeskills"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-fixer",
+      "type": "profession",
+      "name": "Fixer",
+      "summary": "A mobile, utility-focused profession with distinctive travel and support abilities.",
+      "tags": ["profession", "mobility", "support"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-keeper",
+      "type": "profession",
+      "name": "Keeper",
+      "summary": "A close-combat profession that shares protective and restorative auras with nearby allies.",
+      "availability": { "requiresExpansion": "Shadowlands" },
+      "tags": ["profession", "melee", "aura", "expansion"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-martial-artist",
+      "type": "profession",
+      "name": "Martial Artist",
+      "summary": "A fast close-combat profession specializing in unarmed fighting and physical techniques.",
+      "tags": ["profession", "melee", "unarmed"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-meta-physicist",
+      "type": "profession",
+      "name": "Meta-Physicist",
+      "summary": "A nano-focused profession with summoned combat, healing and support pets.",
+      "tags": ["profession", "pet", "nano"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-nano-technician",
+      "type": "profession",
+      "name": "Nano-Technician",
+      "summary": "A specialist in offensive nanotechnology and high-impact nano programs.",
+      "tags": ["profession", "nano", "damage"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-shade",
+      "type": "profession",
+      "name": "Shade",
+      "summary": "A close-combat profession focused on concealment and draining an opponent's vitality.",
+      "availability": { "requiresExpansion": "Shadowlands" },
+      "tags": ["profession", "melee", "concealment", "expansion"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-soldier",
+      "type": "profession",
+      "name": "Soldier",
+      "summary": "A ranged-combat specialist with strong personal defenses.",
+      "tags": ["profession", "ranged", "defense"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "profession-trader",
+      "type": "profession",
+      "name": "Trader",
+      "summary": "A tradeskill and combat profession known for manipulating skills and resources.",
+      "tags": ["profession", "tradeskills", "support"],
+      "sourceIds": ["ao-wiki-professions"]
+    },
+    {
+      "id": "system-implants",
+      "type": "system",
+      "name": "Implants & clusters",
+      "summary": "Implants customize a character's skills and abilities. Standard implants combine up to three clusters—Shiny, Bright and Faded—each occupying a compatible slot.",
+      "tags": ["implants", "skills", "character-build"],
+      "sourceIds": ["funcom-game", "ao-universe-implants", "ao-wiki-implants"]
+    },
+    {
+      "id": "system-implant-slots",
+      "type": "system",
+      "name": "Implant locations",
+      "summary": "The character implant layout has 13 anatomical locations: head, eye, ear, chest, waist, legs, feet, and left/right arm, wrist and hand.",
+      "tags": ["implants", "slots", "planner"],
+      "sourceIds": ["ao-wiki-implants", "ao-universe-implants"]
+    },
+    {
+      "id": "system-symbiants",
+      "type": "system",
+      "name": "Symbiants & spirits",
+      "summary": "Shadowlands symbiants provide fixed bonuses, unlike player-customized implants, and include profession-family restrictions. Shades use spirits in implant locations.",
+      "tags": ["symbiants", "spirits", "equipment"],
+      "sourceIds": ["ao-universe-symbiants"]
+    },
+    {
+      "id": "system-skills",
+      "type": "system",
+      "name": "Abilities & skills",
+      "summary": "Six core abilities—Strength, Agility, Stamina, Intelligence, Sense and Psychic—feed into skills. Breed affects ability caps and profession affects skill costs.",
+      "tags": ["skills", "abilities", "planner"],
+      "sourceIds": ["ao-wiki-skills", "ao-universe-breeds"]
+    },
+    {
+      "id": "system-ncu-capacity",
+      "type": "system",
+      "name": "NCU capacity",
+      "summary": "NCU capacity limits how many beneficial nano programs can be running at once; belts and memory chips can increase the capacity.",
+      "tags": ["ncu", "nanos", "equipment"],
+      "sourceIds": ["ao-universe-ncu"]
+    },
+    {
+      "id": "system-equipment-progression",
+      "type": "system",
+      "name": "Equipment progression",
+      "summary": "Equipping gear is based on character stats rather than level alone; buffs, implants and perks can contribute to meeting requirements.",
+      "tags": ["equipment", "skills", "character-build"],
+      "sourceIds": ["funcom-game"]
+    },
+    {
+      "id": "system-nanotechnology",
+      "type": "system",
+      "name": "Nanotechnology",
+      "summary": "Nano programs are a core layer of character abilities, with access and effectiveness shaped by profession and skills.",
+      "tags": ["nanos", "skills", "character-build"],
+      "sourceIds": ["funcom-game", "ao-wiki-professions"]
+    }
+  ],
+  "dataModel": {
+    "description": "Records use stable IDs, controlled types, tags and source references. Future planner entities should preserve source, game version and requirements as machine-readable values.",
+    "recordRequiredFields": ["id", "type", "name", "summary", "tags", "sourceIds"],
+    "plannedEntities": [
+      { "type": "item", "fields": ["qualityLevel", "slot", "requirements", "modifiers", "sourceId", "gameVersion"] },
+      { "type": "nanoProgram", "fields": ["profession", "requirements", "effects", "sourceId", "gameVersion"] },
+      { "type": "skill", "fields": ["id", "name", "abilityDependencies", "professionCosts", "sourceId", "gameVersion"] },
+      { "type": "implantTemplate", "fields": ["qualityLevel", "location", "clusters", "requirements", "sourceId", "gameVersion"] },
+      { "type": "cluster", "fields": ["id", "skillOrModifier", "grade", "compatibleLocations", "requirements", "sourceId", "gameVersion"] }
+    ]
+  }
+}
